@@ -1,0 +1,12 @@
+[package]
+name = "syspulse-gui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+eframe.workspace = true
+egui_extras.workspace = true
+syspulse-core.workspace = true

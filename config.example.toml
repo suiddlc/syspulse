@@ -1,0 +1,15 @@
+# Copia este archivo como config.toml y cambia los nombres por los tuyos.
+# Los nombres son los del ejecutable, con .exe y sin ruta. Solo launch admite
+# rutas absolutas, entre comillas simples: 'C:\Programas\Editor.exe'.
+#
+# suspend: se suspenden y se reanudan al cerrar el programa de trigger.
+# close: se pide a sus ventanas que se cierren. No se vuelven a abrir.
+# launch: se abren si no lo están.
+
+[profiles.juego]
+trigger = "cs2.exe"
+suspend = ["OneDrive.exe", "Discord.exe"]
+
+[profiles.trabajo]
+trigger = "Code.exe"
+launch = ["obsidian.exe"]

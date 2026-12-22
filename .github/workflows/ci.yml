@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # La versión con la que desarrollo y la mínima que declara Cargo.toml.
+        rust: ["1.100.1", "1.95.0"]
+    steps:
+      - uses: actions/checkout@v7
+      # Versión fija: un clippy nuevo con avisos nuevos no debe romper el CI sin tocar código.
+      - run: rustup toolchain install ${{ matrix.rust }} --profile minimal --component clippy,rustfmt --no-self-update
+      - run: rustup default ${{ matrix.rust }}
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - run: cargo build --release --locked
